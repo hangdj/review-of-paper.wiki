@@ -10,9 +10,9 @@ Welcome to the paper review wiki!
 
 # defect prediction
 1. 20-ICSE-Understanding the Automated Parameter Optimization on Transfer Learning for CPDP: An Empirical Study
-problem:Most CPDP techniques involve two major steps, i.e., transfer learning and classification, each of which has at least one parameter to be tuned to achieve their optimal performance. This practice fits well with the purpose of automated parameter optimization. However, there is a lack of thorough understanding about what are the impacts of automated parameter optimization on various CPDP techniques.
-solution:组合transfer learning 和 classification algo 尝试四种调参方式，查看哪种效果好
-result:在有限资源下，优先transfer learning
+* problem:Most CPDP techniques involve two major steps, i.e., transfer learning and classification, each of which has at least one parameter to be tuned to achieve their optimal performance. This practice fits well with the purpose of automated parameter optimization. However, there is a lack of thorough understanding about what are the impacts of automated parameter optimization on various CPDP techniques.
+* solution:组合transfer learning 和 classification algo 尝试四种调参方式，查看哪种效果好
+* result:在有限资源下，优先transfer learning
 
 1. 20-ICSE-Software Visualization and Deep Transfer Learning for Effective Software Defect Prediction
 1. 2020-icse-A Large-Scale Empirical Study on Vulnerability Distribution within Projects and the Lessons Learned
@@ -106,9 +106,9 @@ result:在有限资源下，优先transfer learning
 1. 19-FSE-Robust log-based anomaly detection on unstable log data
 1. 19-USENIX-Security-Towards the Detection of Inconsistencies in Public Security Vulnerability Reports.pdf
 1. 19-ICSE-Mining Historical Test Logs to Predict Bugs and Localize Faults in the Test Logs
-problem:test runs can produce thousands of lines of logged output that make it difficult to find the cause of a fault in the logs. This problem is exacerbated by environmental failures that distract from product faults.
-solution:Log Abstraction+
-result:
+* problem:test runs can produce thousands of lines of logged output that make it difficult to find the cause of a fault in the logs. This problem is exacerbated by environmental failures that distract from product faults.
+* solution:Log Abstraction+DiffWithPass+Frequency of test failures and faults+TF-IDF and line-IDF+Log Vectorization
+* result:对比CAM LOGLINER find 89% of all faults
 
 # code repair
 1. 20-HOPPITY: LEARNING GRAPH TRANSFORMATIONS TO DETECT AND FIX BUGS IN PROGRAMS
@@ -153,6 +153,10 @@ result:
 * result:WikiSQL[BLEU-4 35.2 35.8 31.0 17.6 22.0 25.7 6.7] ATIS(lambda-calculus) CoNaLa(python) ;TAG(R) TAG(B) T2S+CP Graph2Seq Tree2Swq P-G COde-NN ; 
 
 1. 20-ACL-Learning to Update Natural Language Comments Based on Code Changes
+* problem:formulate the task of automatically updating an existing comment when the corresponding body of code is modified.learns to correlate changes across two distinct language representations
+* solution:to generate a sequence of edits that are applied to the existing comment to reflect the source code modifications.
+* result:对比generation(12.4%)模型，edit 30.2% 
+
 1. 20-ICLR-poster-Structured Neural Summarization
 1. 20-CoRR-Improved Code Summarization via a Graph Neural Network
 1. 19-ICSE-Learning to Spot and Refactor Inconsistent Method Names
