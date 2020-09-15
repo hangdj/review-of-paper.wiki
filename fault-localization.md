@@ -28,7 +28,38 @@ Liu, C., Fei, L., Yan, X., Han, J., & Midkiff, S. P. (2006). Statistical debuggi
 Jones, J. A., & Harrold, M. J. (2005). Empirical evaluation of the tarantula automatic fault-localization technique. Proceedings of the 20th IEEE/ACM international conference on automated software engineering (pp. 273–282). New York, NY: ACM. https://doi.org/10.1145/1101908.1101949
 
 # IR-based：静态的，不需要程序运行时信息
+* 20-AAAI-Control Flow Graph Embedding based on Multi-Instance Decomposition for Bug Localization
 
+* 20-ISSTA:Can automated program repair refine fault localization? a unified debugging approach
+problem:can program repair in turn help with fault localization
+solution:suspicious computation + patch categorization + group aggregation + feedback-driven reranking
+result:在Defect4J MAR ：ProFL MCBFL Metallaxis MUSE SBFL 14.37 23.26 19.54 52.81 24.63
+
+* 20-ISSTA:Scaffle: bug localization on millions of files
+problem:do not scale well to ultra-large scale, heterogeneous code bases that contain millions of code files written in multiple programming languages
+solution:先对line进行RNN编码，再对所有line进行RNN编码，再IR-based search
+result:在Android IOS PHP上 对比 Heuristics logic embeeding-based crash-path distance，Scaffle最高
+
+* 19-ISSTA-DeepFL: integrating multiple fault diagnosis dimensions for deep fault localization
+
+* 19-SANER-Leveraging Contextual Information from Function Call Chains to Improve Fault Localization
+problem: In Spectrum Based Fault Localization, program elements such as statements or functions are ranked according to a suspiciousness score which can guide the programmer in finding the fault more efficiently. However, such a ranking does not include any additional information about the suspicious code elements.
+solution: Chain-Based FL 计算suspiciousness socore,使用weighted chain counts + 在调用链上使用Spectrum merge后location function
+result: 在6个数据集上 对比ochiai 49.3(0.89%) 61.1(1.00%) 11.9(0.11%)
+
+* 19-I3E-LiangHL-Deep Learning With Customized Abstract Syntax Tree for Bug Localization
+problem:the ASTs of source code files used in existing methods have too many redundant or unrelated nodes, and hence result in longer training time, the curse of dimensionality, overfitting and a complex model
+solution:CAST enhances the tree-based convolutional neural network (TBCNN) model with customized ASTs, which distinguish between user-defined methods and system-provided ones to reflect their contributions leading to defects. Furthermore, customized ASTs group the syntactic entities with similar semantics and prune the ones with little or redundant semantics in order to facilitate the learning performance
+result:
+
+* 2018-ICMLA-Automated Vulnerability Detection in Source Code Using Deep Representation Learning
+
+* 18-ISSTA-Bench4BL: Reproducibility Study on the Performance of IR-Based Bug Localization
+problem:We report on a comprehensive reproduction study of six stateof-the-art IRBL techniques.
+solution:Locus(16),BLIA(15),AmaLgam(14)
+result:There is still room to improve the performance of IRBL
+
+* 18-Leveraging textual properties of bug reports to localize relevant source files 在本文中，我们提出了一种多组件的错误定位方法，它利用了错误报告和源文件的不同文本属性，以及以前修复的错误报告和新收到的错误报告之间的关系。该方法采用信息检索、文本匹配、堆栈跟踪分析和多标签分类等方法来提高缺陷定位的性能。
 * Zhou, Tong, Chen, & Han, 2017; 提出了一种利用错误报告的POS特性和源文件之间的调用关系的方法。他们的方法有两个模块，为两种不同的用户需求推荐源文件。第一个模块试图最大限度地提高第一个推荐文件的准确性，而另一个模块旨在提高整个缺陷文件列表的准确性。该方法在一些开源项目中进行了评估，它们为其模块报告了单独的结果。他们还将结果与没有使用类似错误报告的bug locator版本进行了比较。
 
 * Wang & Lo, 2016  同一作者在另一项研究中(Wang & Lo, 2016)又在他们的系统中增加了两种信息来源，以进一步改进该方法。这个新方法被称为AmaLgam+，它将堆栈跟踪和报告器信息这两个新组件合并到以前的组件中。这些分量的得分与每个分量的贡献权重线性组合。然后使用遗传算法估计权重。结果优于或匹配以前的方法，特别是对于有更多历史数据的项目
@@ -64,5 +95,6 @@ Le, T.-D. B., Thung, F., & Lo, D. (2014). Predicting effectiveness of IR-based b
 * Nguyen, Nguyen, Al-Kofahi, Nguyen, and Nguyen (2011) BugScout：一种基于主题的方法，试图缩小错误源文件的搜索空间。BugScout使用一种基于LDA的专门主题模型，它将技术方面（technical aspects）表示为bug报告和源文件的文本内容中的主题;然后通过共享的主题将错误报告和相应的错误文件关联起来。他们的系统有两个组成部分。s组件是源文件的模型，而b组件是扩展的用于bug报告的LDA模型，其中将bug报告建模为一个文档，该文档不仅受其自身的主题分布参数的影响，还受与该bug报告对应的bug源文件的主题分布参数的影响。为了进行排名，他们根据历史数据训练他们的模型，以估计新的bug报告的主题分布，并将其与所有源文件的主题分布进行比较。它们还赋予了在过去有更多缺陷的源文件更多的权重。他们对几个软件项目(包括Jazz、Eclipse、AspectJ和ArgoUML)的评估表明，在推荐列表为10个文件时，BugScout可以正确地推荐多达45%的有问题的文件。
 
 * Lukins, Kraft, and Etzkorn (2008)  LDA-based 他们将他们的方法应用于三个案例研究(Eclipse、Mozilla和Rhino)，其中只有少量的bug报告。他们将他们的结果与基于潜在语义索引(LSI)的方法进行了比较，结果表明基于lda的方法至少和基于LSI的方法一样有效。
+
 
 
