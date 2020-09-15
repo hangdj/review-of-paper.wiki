@@ -68,7 +68,13 @@ solution:Locus(16),BLIA(15),AmaLgam(14)
 result:There is still room to improve the performance of IRBL
 
 * 18-Leveraging textual properties of bug reports to localize relevant source files 在本文中，我们提出了一种多组件的错误定位方法，它利用了错误报告和源文件的不同文本属性，以及以前修复的错误报告和新收到的错误报告之间的关系。该方法采用信息检索、文本匹配、堆栈跟踪分析和多标签分类等方法来提高缺陷定位的性能。
+* Hoang, Thong Van-Duc, Richard J. Oentaryo, Tien-Duy Bui Le, and David Lo. "Network-Clustered Multi-Modal Bug Localization." IEEE Transactions on Software Engineering, 2018. 
+* Xiao, Yan, Jacky Keung, Kwabena E. Bennin, and Qing Mi. "Machine translation-based bug localization technique for bridging lexical gap." Information and Software Technology 99, 2018, pp.58-61. 
+
 * Zhou, Tong, Chen, & Han, 2017; 提出了一种利用错误报告的POS特性和源文件之间的调用关系的方法。他们的方法有两个模块，为两种不同的用户需求推荐源文件。第一个模块试图最大限度地提高第一个推荐文件的准确性，而另一个模块旨在提高整个缺陷文件列表的准确性。该方法在一些开源项目中进行了评估，它们为其模块报告了单独的结果。他们还将结果与没有使用类似错误报告的bug locator版本进行了比较。
+
+* Youm, Klaus Changsun, June Ahn, and Eunseok Lee. "Improved bug localization based on code change histories and bug reports." Information and Software Technology 82, 2017, pp.177-192.
+* Lam, An Ngoc, Anh Tuan Nguyen, Hoan Anh Nguyen, and Tien N. Nguyen. "Bug localization with combination of deep learning and information retrieval." In Program Comprehension (ICPC), 2017 IEEE/ACM 25th International Conference on, IEEE, 2017, pp. 218-229. 
 
 * Wang & Lo, 2016  同一作者在另一项研究中(Wang & Lo, 2016)又在他们的系统中增加了两种信息来源，以进一步改进该方法。这个新方法被称为AmaLgam+，它将堆栈跟踪和报告器信息这两个新组件合并到以前的组件中。这些分量的得分与每个分量的贡献权重线性组合。然后使用遗传算法估计权重。结果优于或匹配以前的方法，特别是对于有更多历史数据的项目
 
@@ -76,15 +82,25 @@ result:There is still room to improve the performance of IRBL
 
 *  Uneno, Mizuno, and Choi (2016)提出了DrewBL来克服词法不匹配问题。DrewBL给出了从bug报告和源文件到Word2Vec的各种术语(Mikolov, Sutskever, Chen, Corrado， & Dean, 2013)，并构建了语义向量空间模型(sVSM)来计算它们之间的相关性。DrewBL本身并不具有很高的准确性，因此它们将其得分与基于组件名称标记的组件得分以及BugLocator和bug spot两种现有方法的得分结合起来，BugLocator和bug spot使用了bug修复历史记录。这种组合方法被称为CombBL，它比DrewDL具有更好的精度。在我们的工作中，我们使用预训练Glove(Pennington, Socher， & Manning, 2014)词向量来解决词汇失配问题。预先训练好的词向量是在一个更大的数据集上训练的，当软件项目的历史数据不够大，并且源文件术语之间的邻近关系不像通常的自然语言文本那样训练好的词向量时，它是一个健壮的选择。
 
+
+* Wen, Ming, Rongxin Wu, and Shing-Chi Cheung. "Locus: Locating bugs from software changes." In Automated Software Engineering (ASE), 2016 31st IEEE/ACM International Conference on, IEEE,2016, pp. 262-273. 
+* Wang, Shaowei, and David Lo. "AmaLgam+: Composing rich information sources for accurate bug localization." Journal of Software: Evolution and Process 28, 2016, pp. 921-942. 
+* Huo, Xuan, Ming Li, and Zhi-Hua Zhou. "Learning Unified Features from Natural and Programming Languages for Locating Buggy Source Code." In IJCAI, 2016, pp. 1606-1612. 
+
 * Rahman, Ganguly, & Sakib, 2015;扩展了BugLocator，并添加了与之匹配的经常固定的文件和类名。“经常固定文件”的得分是根据前一个错误报告中出现固定文件的次数计算的，而类名匹配得分是根据错误报告中出现的类名计算的。最终的排名分数是根据这些分数的组合计算出来的。使用BugLocator dataset中的两个项目和它们自己的一个新项目来评估这种方法
 
 * Lam, Nguyen, Nguyen, andNguyen (2015) 使用深度神经网络(DNN)了解bug报告、源文件和文档术语之间的相关性。他们将使用rVSM计算出的相关性特征和文本相似性特征(Zhou et al.， 2012)和一个项目的bug修复历史记录输入另一个DNN，将它们组合起来，给出最终的排名得分。他们的新模型被称为HyLoc，并在几个现实世界的项目中进行评估。结果表明，与以往的一些方法相比，该方法具有更高的精度。
  
-Le, T.-D. B., Thung, F., & Lo, D. (2014). Predicting effectiveness of IR-based bug localization techniques. 25th IEEE international symposium on software reliability engineering (pp. 335–345). Piscataway, NJ: IEEE. https://doi.org/10.1109/ISSRE.2014.39.
+* Le, Tien-Duy B., Richard J. Oentaryo, and David Lo. "Information retrieval and spectrum based bug localization: better together." In Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering, ACM, 2015, pp. 579-590. 
+* Lam, An Ngoc, Anh Tuan Nguyen, Hoan Anh Nguyen, and Tien N. Nguyen. "Combining deep learning with information retrieval to localize buggy files for bug reports (n)." In Automated Software Engineering (ASE), 2015 30th IEEE/ACM International Conference on,. IEEE, 2015, pp. 476-481. 
+
+* Le, T.-D. B., Thung, F., & Lo, D. (2014). Predicting effectiveness of IR-based bug localization techniques. 25th IEEE international symposium on software reliability engineering (pp. 335–345). Piscataway, NJ: IEEE. https://doi.org/10.1109/ISSRE.2014.39.
 
 
 
 * Wong et al., 2014; 利用分割和堆栈跟踪分析，提高了缺陷定位的性能。给定一个缺陷报告，他们将源文件划分为一系列大小相同的段，并使用与缺陷报告最相似的段来表示每个源文件。他们还分析了错误报告并提取了堆栈跟踪，以便在堆栈跟踪中支持错误的源文件。他们的工具的实现称为BRTracer，并且他们将其构建在BugLocator之上。使用与BugLocator相同的数据集进行评估，它们取得了比BugLocator更好的性能。我们从这项研究中得到了使用堆栈跟踪的直觉，但是我们利用它们的方式在源文件提取和基于堆栈跟踪中出现的文件的源文件评分方面都是不同的。我们的源文件提取更加精确，因为它不仅使用包含确切源文件名的堆栈帧，而且还尝试以未知的源形式提取堆栈帧的源文件名。此外，还检查源文件的包名(如果存在)，以避免从不同包中的相同文件名得到误报。对于评分的情况，BRTracer为级别超过10的源文件和那些直接在堆栈跟踪源文件中使用的源文件给出恒定的评分
+
+* Ye, Xin, Razvan Bunescu, and Chang Liu. "Learning to rank relevant files for bug reports using domain knowledge." In Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering, ACM, 2014, pp. 689-699. 
 
 * Moreno, Treadway, Marcus, and Shen (2014) 提出了一种名为Lobster的技术，它使用在bug报告中发现的堆栈跟踪和软件的依赖关系图以及文本相似性来查找与bug报告相关的源文件。使用依赖关系图的直觉是，尽管堆栈跟踪中并不总是存在有bug的文件，但它们在结构上可能与堆栈跟踪中的源文件相关。Lobster结合Lucene工具给出的文本相似度评分和结构相似度评分(根据栈迹和依赖图计算)对源文件进行排序。他们评估了只使用包含堆栈跟踪的错误报告的方法，并得出结论，与只使用堆栈跟踪相比，使用堆栈跟踪可以提高性能Lucene'VSM.
 
