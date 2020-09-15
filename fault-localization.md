@@ -30,6 +30,10 @@ Jones, J. A., & Harrold, M. J. (2005). Empirical evaluation of the tarantula aut
 # IR-based：静态的，不需要程序运行时信息
 * 20-AAAI-Control Flow Graph Embedding based on Multi-Instance Decomposition for Bug Localization
 
+* 20-AAAI-Transfer Learning for Anomaly Detection through Localized and Unsupervised Instance Selection
+
+* 20-IJCAI-COOBA: Cross-project Bug Localization via Adversarial Transfer Learning
+
 * 20-ISSTA:Can automated program repair refine fault localization? a unified debugging approach
 problem:can program repair in turn help with fault localization
 solution:suspicious computation + patch categorization + group aggregation + feedback-driven reranking
@@ -41,6 +45,10 @@ solution:先对line进行RNN编码，再对所有line进行RNN编码，再IR-bas
 result:在Android IOS PHP上 对比 Heuristics logic embeeding-based crash-path distance，Scaffle最高
 
 * 19-ISSTA-DeepFL: integrating multiple fault diagnosis dimensions for deep fault localization
+
+* 19-IJCAI-Dynamic slicing and spectrum-based FL
+
+* 19-NIPS-neural-attribution-for-semantic-bug-localization-in-student-programs
 
 * 19-SANER-Leveraging Contextual Information from Function Call Chains to Improve Fault Localization
 problem: In Spectrum Based Fault Localization, program elements such as statements or functions are ranked according to a suspiciousness score which can guide the programmer in finding the fault more efficiently. However, such a ranking does not include any additional information about the suspicious code elements.
